@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sitestats</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="viz-root">
+
+<header class="top">
+  <div>
+    <h1 data-i18n="title"></h1>
+    <p class="sub"><span id="site"></span> · <span data-i18n="sub.source"></span> · <span id="updated" data-i18n="loading"></span></p>
+  </div>
+  <div class="controls">
+    <div class="ranges" id="ranges" role="group" data-i18n-label="ranges.label">
+      <button data-range="today" data-i18n="range.today"></button>
+      <button data-range="7d" data-i18n="range.7d"></button>
+      <button data-range="30d" class="on" data-i18n="range.30d"></button>
+      <button data-range="90d" data-i18n="range.90d"></button>
+      <button data-range="all" data-i18n="range.all"></button>
+    </div>
+    <div class="day" id="day-box">
+      <button id="day-prev" title="" data-i18n-label="day.prev">‹</button>
+      <input type="date" id="day" title="" data-i18n-label="day.pick">
+      <button id="day-next" title="" data-i18n-label="day.next">›</button>
+    </div>
+    <button class="chip" id="lang" title="" data-i18n="lang.other" data-i18n-label="lang.switch"></button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" data-i18n-label="tabs.label">
+  <button data-tab="overview" class="on" data-i18n="tab.overview"></button>
+  <button data-tab="visitors" data-i18n="tab.visitors"></button>
+</nav>
+
+<div class="error" id="error" hidden></div>
+
+<div id="tab-overview">
+<section>
+  <h2 data-i18n="live.h"></h2>
+  <div class="card live">
+    <div class="live-main">
+      <div class="label" data-i18n="live.users"></div>
+      <div class="hero" id="live-users">–</div>
+      <div class="note" id="live-events"></div>
+    </div>
+    <div class="live-chart">
+      <div class="label" data-i18n="live.perMinute"></div>
+      <div id="live-minutes" class="chart"></div>
+    </div>
+    <div class="live-list">
+      <div class="label" data-i18n="live.country"></div>
+      <div id="live-countries" class="mini"></div>
+    </div>
+    <div class="live-list">
+      <div class="label" data-i18n="live.pages"></div>
+      <div id="live-pages" class="mini"></div>
+    </div>
+  </div>
+  <p class="caption" id="live-note"></p>
+</section>
+
+<section>
+  <h2 data-i18n="vis.h"></h2>
+  <div class="tiles">
+    <div class="card tile"><div class="label" data-i18n="tile.today"></div><div class="value" id="t-today">–</div><div class="note" id="t-today-v"></div></div>
+    <div class="card tile"><div class="label" data-i18n="tile.7"></div><div class="value" id="t-7">–</div><div class="note" id="t-7-v"></div></div>
+    <div class="card tile"><div class="label" data-i18n="tile.30"></div><div class="value" id="t-30">–</div><div class="note" id="t-30-v"></div></div>
+    <div class="card tile"><div class="label" id="t-range-label" data-i18n="tile.range"></div><div class="value" id="t-range">–</div><div class="note" id="t-range-v"></div></div>
+  </div>
+  <div class="pair">
+    <div class="card">
+      <h3 id="series-visitors-title"></h3>
+      <div id="series-visitors" class="chart"></div>
+    </div>
+    <div class="card">
+      <h3 id="series-views-title"></h3>
+      <div id="series-views" class="chart"></div>
+    </div>
+  </div>
+  <p class="caption" data-i18n="vis.caption"></p>
+</section>
+
+<section>
+  <h2 data-i18n="eng.h"></h2>
+  <div class="tiles">
+    <div class="card tile"><div class="label" data-i18n="eng.rate"></div><div class="value" id="e-rate">–</div><div class="note" data-i18n="eng.rate.note"></div></div>
+    <div class="card tile"><div class="label" data-i18n="eng.session"></div><div class="value" id="e-session">–</div><div class="note" data-i18n="eng.session.note"></div></div>
+    <div class="card tile"><div class="label" data-i18n="eng.pages"></div><div class="value" id="e-pages">–</div><div class="note" data-i18n="eng.pages.note"></div></div>
+    <div class="card tile"><div class="label" data-i18n="eng.returning"></div><div class="value" id="e-returning">–</div><div class="note" id="e-new"></div></div>
+  </div>
+  <p class="caption" data-i18n="eng.caption"></p>
+</section>
+
+<section>
+  <h2 data-i18n="geo.h"></h2>
+  <div class="card map-card">
+    <div id="map" class="chart"></div>
+    <div class="map-legend" id="map-legend"></div>
+  </div>
+  <div class="pair">
+    <div class="card"><h3><span data-i18n="geo.countryCity"></span> <span class="count" id="country-count"></span><button class="chip" id="places-all"></button></h3><div id="countries" class="bars"></div></div>
+    <div class="card"><h3 data-i18n="geo.language"></h3><div id="languages" class="bars"></div></div>
+  </div>
+  <p class="caption" data-i18n="geo.caption"></p>
+</section>
+
+<section>
+  <h2 data-i18n="pages.h"></h2>
+  <div class="card stack"><h3 data-i18n="pages.views"></h3><div id="pages" class="bars wide"></div></div>
+  <div class="pair">
+    <div class="card"><h3 data-i18n="pages.time"></h3><div id="page-time" class="bars paths"></div></div>
+    <div class="card"><h3 data-i18n="pages.scrolls"></h3><div id="scrolls" class="bars paths"></div></div>
+  </div>
+  <p class="caption"><span data-i18n="pages.caption.a"></span><span id="pages-note"></span><span data-i18n="pages.caption.b"></span></p>
+</section>
+
+<section>
+  <h2 data-i18n="src.h"></h2>
+  <div class="pair">
+    <div class="card"><h3 data-i18n="src.sources"></h3><div id="sources" class="bars paths"></div></div>
+    <div class="card"><h3 data-i18n="src.landing"></h3><div id="landing" class="bars paths"></div></div>
+  </div>
+  <p class="caption" data-i18n="src.caption"></p>
+</section>
+
+<section id="search-section">
+  <h2 data-i18n="search.h"></h2>
+  <div class="tiles">
+    <div class="card tile"><div class="label" data-i18n="s.clicks"></div><div class="value" id="s-clicks">–</div><div class="note" data-i18n="s.clicks.note"></div></div>
+    <div class="card tile"><div class="label" data-i18n="s.impressions"></div><div class="value" id="s-impressions">–</div><div class="note" data-i18n="s.impressions.note"></div></div>
+    <div class="card tile"><div class="label" data-i18n="s.ctr"></div><div class="value" id="s-ctr">–</div><div class="note" data-i18n="s.ctr.note"></div></div>
+    <div class="card tile"><div class="label" data-i18n="s.position"></div><div class="value" id="s-position">–</div><div class="note" data-i18n="s.position.note"></div></div>
+  </div>
+  <div class="pair stack" id="s-series">
+    <div class="card">
+      <h3 id="s-clicks-title"></h3>
+      <div id="s-clicks-series" class="chart"></div>
+    </div>
+    <div class="card">
+      <h3 id="s-impressions-title"></h3>
+      <div id="s-impressions-series" class="chart"></div>
+    </div>
+  </div>
+  <div class="card stack"><h3><span data-i18n="s.queries"></span> <span class="count" id="s-query-count"></span></h3><div id="s-queries"></div></div>
+  <div class="card"><h3 data-i18n="s.pages"></h3><div id="s-pages"></div></div>
+  <p class="caption" id="s-note"></p>
+</section>
+
+<section>
+  <h2><span data-i18n="out.h"></span> <span class="count" id="outbound-count"></span></h2>
+  <div class="card"><div id="outbound"></div></div>
+  <p class="caption" id="outbound-note"></p>
+</section>
+
+<section id="github-section">
+  <h2><span data-i18n="gh.h"></span> <span class="count" id="gh-count"></span></h2>
+  <div class="pair stack" id="gh-series">
+    <div class="card">
+      <h3 id="gh-views-title"></h3>
+      <div id="gh-views-series" class="chart"></div>
+    </div>
+    <div class="card">
+      <h3 id="gh-clones-title"></h3>
+      <div id="gh-clones-series" class="chart"></div>
+    </div>
+  </div>
+  <div class="pair stack">
+    <div class="card"><h3 data-i18n="gh.views"></h3><div id="gh-views" class="bars paths"></div></div>
+    <div class="card"><h3 data-i18n="gh.clones"></h3><div id="gh-clones" class="bars paths"></div></div>
+  </div>
+  <div class="card"><h3><span data-i18n="gh.referrers"></span> <span class="count" data-i18n="gh.referrers.note"></span></h3><div id="gh-referrers" class="bars wide"></div></div>
+  <p class="caption" id="gh-note"></p>
+</section>
+
+<section>
+  <h2 data-i18n="dev.h"></h2>
+  <div class="card stack"><div id="devices"></div></div>
+  <div class="pair">
+    <div class="card"><h3 data-i18n="dev.browsers"></h3><div id="browsers" class="bars"></div></div>
+    <div class="card"><h3 data-i18n="dev.systems"></h3><div id="systems" class="bars"></div></div>
+  </div>
+  <p class="caption" data-i18n="dev.caption"></p>
+</section>
+
+</div>
+
+<div id="tab-visitors" hidden>
+<section id="live-section" hidden>
+  <h2><span data-i18n="livev.h"></span> <span class="count" id="l-count"></span></h2>
+  <div class="card"><div id="live-visitors"></div></div>
+  <p class="caption" data-i18n="livev.caption"></p>
+</section>
+
+<section>
+  <h2><span data-i18n="vlist.h"></span> <span class="count" id="v-count"></span></h2>
+  <div class="v-tools">
+    <input type="search" id="v-search" data-i18n-placeholder="vlist.search" data-i18n-label="vlist.searchLabel">
+    <div class="chips" id="v-flags" role="group" data-i18n-label="vlist.filters"></div>
+    <select id="v-sort" data-i18n-label="vlist.sort">
+      <option value="recent" data-i18n="sort.recent"></option>
+      <option value="stay" data-i18n="sort.stay"></option>
+      <option value="steps" data-i18n="sort.steps"></option>
+    </select>
+    <button class="chip" id="v-expand"></button>
+  </div>
+  <div class="v-person" id="v-person" hidden></div>
+  <div class="card"><div id="visitors"></div></div>
+  <div class="pager" id="v-pager"></div>
+  <p class="caption" id="v-note"></p>
+</section>
+
+<section id="regulars-section" hidden>
+  <h2><span data-i18n="reg.h"></span> <span class="count" id="r-count"></span></h2>
+  <div class="card"><div id="regulars" class="bars wide clickable"></div></div>
+  <p class="caption" id="r-note"></p>
+</section>
+</div>
+
+<div class="tip" id="tip" hidden></div>
+</div>
+<script src="/static/i18n.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

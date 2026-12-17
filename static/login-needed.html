@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sitestats</title>
+<style>
+  body { font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background: #f9f9f9; color: #191919; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+  @media (prefers-color-scheme: dark) { body { background: #0b0b0b; color: #efefef; } .box { background: #191919 !important; border-color: rgba(255,255,255,.1) !important; } }
+  .box { background: #fff; border: 1px solid rgba(11,11,11,.1); border-radius: 10px; padding: 24px 28px; max-width: 420px; }
+  h1 { font-size: 18px; margin: 0 0 8px; }
+  a { color: #257de0; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>{{title}}</h1>
+  <p>{{before}}<a href="{{login}}">{{link}}</a>{{after}}</p>
+</div>
+</body>
+</html>

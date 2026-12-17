@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+
+# this installation's own settings and the data it pulled
+config_local.py
+var/
